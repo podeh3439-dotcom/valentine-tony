@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s Day Tony ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #2b0000, #0f0000);
+    font-family: 'Playfair Display', serif;
+    color: #f5e6e6;
+}
+
+/* Opening screen */
+#opening {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(#1a0000, #400000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: gold;
+    font-family: 'Great Vibes', cursive;
+    font-size: 3em;
+    z-index: 10;
+    animation: fadeOut 3s forwards;
+    animation-delay: 2.5s;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Main content */
+.container {
+    max-width: 750px;
+    margin: auto;
+    padding: 80px 20px;
+    text-align: center;
+    opacity: 0;
+    animation: appear 2s forwards;
+    animation-delay: 3s;
+}
+
+@keyframes appear {
+    to { opacity: 1; }
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4em;
+    color: gold;
+    margin-bottom: 40px;
+}
+
+/* Letter */
+.letter {
+    background: rgba(255,255,255,0.05);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(255,215,0,0.1);
+    font-size: 1.2em;
+    line-height: 1.8em;
+    text-align: left;
+    border-top: 2px solid gold;
+    min-height: 200px;
+}
+
+/* Signature */
+.signature {
+    margin-top: 30px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2em;
+    color: gold;
+    text-align: right;
+    opacity: 0;
+}
+
+/* Ending glow */
+.ending {
+    margin-top: 50px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5em;
+    color: gold;
+    text-align: center;
+    opacity: 0;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px gold; }
+    to { text-shadow: 0 0 25px gold, 0 0 40px #ff4d4d; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+    For Tony ❤️
+</div>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <h1>Happy Valentine’s Day Tony ❤️</h1>
+
+    <div class="letter" id="letter"></div>
+
+    <div class="signature" id="signature">
+        With love,<br>
+        Martina ❤️
+    </div>
+
+    <div class="ending" id="ending">
+        Yours ❤️
+    </div>
+
+</div>
+
+<script>
+
+const text = `My dear Tony,
+
+Today is a reminder of how grateful I am to have you in my life.
+Your kindness, patience, and the way you care mean more to me than words can truly express.
+
+Thank you for the laughter we share, for your support, and for the peace you bring into my world.
+Being with you has been a beautiful journey, and I cherish every moment we continue to create together.
+
+On this Valentine’s Day, I simply want you to know that you are appreciated, valued, and loved more than you realize.`;
+
+let i = 0;
+const speed = 35;
+const letter = document.getElementById("letter");
+
+function typeWriter() {
+    if (i < text.length) {
+        letter.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    } else {
+        document.getElementById("signature").style.opacity = "1";
+        document.getElementById("ending").style.opacity = "1";
+    }
+}
+
+setTimeout(typeWriter, 3500);
+
+</script>
+
+</body>
+</html>
